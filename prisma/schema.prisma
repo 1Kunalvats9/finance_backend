@@ -30,6 +30,7 @@ enum TransactionType {
   EXPENSE
 }
 
+//models
 
 model User {
   id String @id @default(uuid())
