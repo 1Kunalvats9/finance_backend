@@ -1,0 +1,63 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+//Enums
+
+enum UserRole {
+  VIEWER
+  ANALYST
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE 
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+
+model User {
+  id String @id @default(uuid())
+  username String 
+  email String @unique
+  password String 
+
+  role UserRole @default(VIEWER)
+  status UserStatus @default(ACTIVE)
+  records Record[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Record {
+  id String @id @default(uuid())
+  amount Decimal 
+  type TransactionType
+  category String 
+  date DateTime
+
+  notes String?
+  isDeleted Boolean @default(false)
+
+  createdById String 
+  createdBy User @relation(fields: [createdById], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
