@@ -1,11 +1,18 @@
-import { PrismaClient } from "@prisma/client/extension";
+import "../config/env";
+import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
 
 declare global {
-    var prisma: PrismaClient | undefined
+  var prisma: PrismaClient | undefined;
 }
 
-const prisma = global.prisma ?? new PrismaClient()
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL!,
+});
 
-if (process.env.NODE_ENV !== "production") global.prisma = prisma 
+const prisma =
+  global.prisma ?? new PrismaClient({ adapter });
 
-export default prisma 
+if (process.env.NODE_ENV !== "production") global.prisma = prisma;
+
+export default prisma;

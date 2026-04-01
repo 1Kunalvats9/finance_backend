@@ -1,5 +1,4 @@
-import dotenv from "dotenv"
-dotenv.config()
+import "./config/env"
 import app from "./app"
 import { Logger } from "./utils/Logger"
 import { env } from "./config/env"

@@ -1,5 +1,6 @@
 import express, { urlencoded, type NextFunction } from "express"
 import { ApiError } from "./utils/ApiError"
+import authRoutes from "./modules/auth/auth.router"
 
 const app = express() 
 
@@ -16,7 +17,7 @@ app.get("/health", (req, res) => {
     return res.status(200).json({status:"ok", timestamp: new Date()})
 })
 
-//authroutes <-- will add later
+app.use("/api/auth", authRoutes)
 //userRoutes <-- will add later
 
 app.use((req, res, next) => {
