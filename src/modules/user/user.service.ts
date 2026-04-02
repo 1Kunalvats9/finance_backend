@@ -7,7 +7,6 @@ export class UserService {
     private repository: UserRepository
     constructor(){
         this.repository = new UserRepository()
-        
     }
 
     async getAllUsers(){
