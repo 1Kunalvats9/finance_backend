@@ -1,6 +1,7 @@
 import express, { urlencoded, type NextFunction } from "express"
 import { ApiError } from "./utils/ApiError"
 import authRoutes from "./modules/auth/auth.router"
+import userRoutes from "./modules/user/user.router"
 
 const app = express() 
 
@@ -18,7 +19,7 @@ app.get("/health", (req, res) => {
 })
 
 app.use("/api/auth", authRoutes)
-//userRoutes <-- will add later
+app.use('/api/users', userRoutes)
 
 app.use((req, res, next) => {
     next(new ApiError(404, `Route ${req.originalUrl} not found`))

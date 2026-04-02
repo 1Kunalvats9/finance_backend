@@ -10,11 +10,11 @@ export class AuthService {
     constructor(){
         this.repository = new UserRepository
     }
-    private generateToken(userId: string, email: string, userRole: UserRole){
+    private generateToken(id: string, email: string, role: UserRole){
         if (!env.JWT_SECRET) {
             throw ApiError.internal("jwt secret not found")
         }
-        return jwt.sign({userId, email, userRole}, env.JWT_SECRET, {
+        return jwt.sign({id, email, role}, env.JWT_SECRET, {
             expiresIn: "7d"
         })
      }
