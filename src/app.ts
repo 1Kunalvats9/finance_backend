@@ -3,6 +3,7 @@ import { ApiError } from "./utils/ApiError"
 import authRoutes from "./modules/auth/auth.router"
 import userRoutes from "./modules/user/user.router"
 import recordRoutes from "./modules/record/record.router"
+import dashboardRoutes from "./modules/dashboard/dashboard.router"
 
 const app = express() 
 
@@ -22,6 +23,7 @@ app.get("/health", (req, res) => {
 app.use("/api/auth", authRoutes)
 app.use('/api/users', userRoutes)
 app.use('/api/records', recordRoutes)
+app.use("/api/dashboard", dashboardRoutes)
 
 app.use((req, res, next) => {
     next(new ApiError(404, `Route ${req.originalUrl} not found`))
