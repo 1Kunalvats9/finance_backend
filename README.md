@@ -163,3 +163,27 @@ Retrieve an overview summary calculating totals based on existing records.
 Retrieve categorized historical financial trends.
 - **Access**: ADMIN, ANALYST
 - **Responses**: `200 OK` (trends data).
+
+---
+
+## Testing
+
+The application includes a comprehensive test suite using **Jest** and **Supertest** to validate all API endpoints, including authentication flows, role-based access control, and CRUD operations. 
+
+### Running Automated Tests
+
+Tests are configured to run serially (`--runInBand`) to guarantee consistent and isolated executions avoiding database race conditions.
+
+To execute the rigorous test suites covering Auth, Users, Records, and Dashboard routes, run:
+```bash
+npm run test
+```
+
+### Manual Testing
+
+If you prefer to hit the endpoints manually using tools like Postman, Insomnia, or cURL:
+1. Register a new user at `POST /api/auth/register` or Login at `POST /api/auth/login`.
+2. Grab the `token` parameter returned in the root response object under `data`.
+3. Attach this token in the headers for all protected route requests:
+   - **Key:** `Authorization`
+   - **Value:** `Bearer <your-actual-jwt-token-string>`
