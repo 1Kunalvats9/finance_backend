@@ -1,7 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { DashboardService } from "./dashboard.service";
 import { ApiResponse } from "../../utils/ApiResponse";
-import { ApiError } from "../../utils/ApiError";
 
 
 export class DashboardController {
